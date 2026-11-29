@@ -54,7 +54,12 @@ fn main() -> Result<()> {
         if let Some(code) = code {
             variants_per_specs.register(&variant_info);
 
-            if !variants.contains_key(&variant_info.context_type) {
+            // a released spec wins over a draft spec (e.g. `main`) for the same event version
+            let is_draft = |v: &VariantInfo| v.spec_version.contains('-');
+            let should_write = variants
+                .get(&variant_info.context_type)
+                .is_none_or(|existing| is_draft(existing) && !is_draft(&variant_info));
+            if should_write {
                 // generate code for variant
                 let file = settings
                     .dest
