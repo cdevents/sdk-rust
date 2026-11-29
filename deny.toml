@@ -17,6 +17,10 @@ ignore = true
 
 [advisories]
 yanked = "warn"
+ignore = [
+  # chrono is only a transitive dependency of cloudevents-sdk 0.9 (latest), no release without it yet
+  { id = "RUSTSEC-2026-0543", reason = "chrono is required by cloudevents-sdk; cdevents-sdk uses jiff" },
+]
 # Users who require or prefer Git to use SSH cloning instead of HTTPS,
 # such as implemented via "insteadOf" rules in Git config, can still
 # successfully fetch advisories with this enabled.

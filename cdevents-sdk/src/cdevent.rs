@@ -1,4 +1,4 @@
-use crate::{Context, ContextEnum, Id, Subject, UriReference};
+use crate::{Context, ContextEnum, Id, Subject, Timestamp, UriReference};
 use serde::{
     de::{self, Deserializer, MapAccess, Visitor},
     Deserialize, Serialize,
@@ -64,12 +64,12 @@ impl CDEvent {
     }
 
     /// see <https://github.com/cdevents/spec/blob/main/spec.md#timestamp>
-    pub fn timestamp(&self) -> &time::OffsetDateTime {
+    pub fn timestamp(&self) -> &Timestamp {
         self.context.timestamp()
     }
 
-    pub fn with_timestamp(mut self, v: time::OffsetDateTime) -> Self {
-        self.context = self.context.with_timestamp(v);
+    pub fn with_timestamp(mut self, v: impl Into<Timestamp>) -> Self {
+        self.context = self.context.with_timestamp(v.into());
         self
     }
 

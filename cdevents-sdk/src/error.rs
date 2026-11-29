@@ -16,4 +16,6 @@ pub enum Error {
     EmptyString(&'static str),
     #[error(transparent)]
     InfallibleError( #[from] std::convert::Infallible),
+    #[error("invalid timestamp: {0}")]
+    InvalidTimestamp(#[source] Box<dyn std::error::Error + Send + Sync>),
 }
