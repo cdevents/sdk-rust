@@ -184,7 +184,6 @@ fn build_data_for_variants(jsonschema: Value) -> Value {
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 struct TypeInfo {
     type_declaration: String,
-    serde_with: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -230,17 +229,14 @@ fn collect_structs(
     match json_definition["type"].as_str() {
         Some("string") => match json_definition["format"].as_str() {
             Some("date-time") => TypeInfo {
-                type_declaration: "time::OffsetDateTime".to_string(),
-                serde_with: Some("crate::serde::datetime".to_string()),
+                type_declaration: "crate::Timestamp".to_string(),
             },
             //TODO manage purl
             Some("uri-reference") => TypeInfo {
                 type_declaration: "crate::UriReference".to_string(),
-                serde_with: None,
             },
             Some("uri") => TypeInfo {
                 type_declaration: "crate::Uri".to_string(),
-                serde_with: None,
             },
             _ => match json_definition["enum"].as_array() {
                 None => {
@@ -255,10 +251,7 @@ fn collect_structs(
                             _ => "String",
                         }
                         .to_string();
-                    TypeInfo {
-                        type_declaration,
-                        ..Default::default()
-                    }
+                    TypeInfo { type_declaration }
                 }
                 Some(values) => {
                     let default_value = json_definition["default"].as_str();
@@ -269,7 +262,6 @@ fn collect_structs(
                         .collect::<Vec<_>>();
                     let type_info = TypeInfo {
                         type_declaration: to_type_name(field_names),
-                        ..Default::default()
                     };
                     enums.push(EnumDef {
                         type_info: type_info.clone(),
@@ -283,7 +275,6 @@ fn collect_structs(
         Some("object") => match json_definition["properties"].as_object() {
             None => TypeInfo {
                 type_declaration: "serde_json::Map<String, serde_json::Value>".to_string(),
-                ..Default::default()
             },
             Some(fields_kv) => {
                 let required = json_definition["required"].as_array();
@@ -318,7 +309,6 @@ fn collect_structs(
                     .collect::<Vec<_>>();
                 let type_info = TypeInfo {
                     type_declaration: to_type_name(field_names),
-                    ..Default::default()
                 };
                 structs.push(StructDef {
                     type_info: type_info.clone(),
@@ -336,7 +326,6 @@ fn collect_structs(
             // HACK for array of string
             Some(&"assignees") | Some(&"labels") => TypeInfo {
                 type_declaration: "Vec<String>".to_string(),
-                ..Default::default()
             },
             _ => todo!(
                 "impl for type='{}' for field='{}'",
@@ -348,7 +337,6 @@ fn collect_structs(
             // HACK for an anyOf (string or enum/string)
             Some(&"priority") | Some(&"ticketType") | Some(&"resolution") => TypeInfo {
                 type_declaration: "crate::NonEmptyString".to_string(),
-                ..Default::default()
             },
             _ => unimplemented!("expected key 'type' in field '{}'", field_names.join(".")),
         },

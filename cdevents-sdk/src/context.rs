@@ -2,7 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use crate::{Id, Uri, UriReference};
+use crate::{Id, Timestamp, Uri, UriReference};
 
 #[enum_dispatch::enum_dispatch]
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
@@ -22,8 +22,8 @@ pub trait Context {
     fn source(&self) -> &UriReference;
     fn with_source(self, v: UriReference) -> Self;
         /// see <https://github.com/cdevents/spec/blob/main/spec.md#timestamp>
-    fn timestamp(&self) -> &time::OffsetDateTime;
-    fn with_timestamp(self, v: time::OffsetDateTime) -> Self;
+    fn timestamp(&self) -> &Timestamp;
+    fn with_timestamp(self, v: Timestamp) -> Self;
     /// see <https://github.com/cdevents/spec/blob/main/spec.md#type-context>
     /// derived from subject.content
     fn ty(&self) -> &str;
@@ -47,7 +47,7 @@ impl Default for ContextEnum {
             id: Id::default(),
             source: "/undef".try_into().expect("/undef is a valid uri-reference"),
             ty: "dev.cdevents.undef.undef.0.0.0".into(),
-            timestamp: time::OffsetDateTime::now_utc(),
+            timestamp: Timestamp::now(),
             schema_uri: None,
             chain_id: None,
             links: None,
@@ -63,8 +63,7 @@ pub(crate) struct Context_0_5 {
     pub(crate) source: UriReference,
     #[serde(rename = "type")]
     pub(crate) ty: String,
-    #[serde(with = "crate::serde::datetime")]
-    pub(crate) timestamp: time::OffsetDateTime,
+    pub(crate) timestamp: Timestamp,
     #[serde(rename = "schemaUri", skip_serializing_if = "Option::is_none")]
     pub(crate) schema_uri: Option<Uri>,
     #[serde(rename = "chainId", skip_serializing_if = "Option::is_none")]
@@ -80,7 +79,7 @@ impl Context_0_5 {
             id: Id::default(),
             source: "/undef".try_into().expect("/undef is a valid uri-reference"),
             ty,
-            timestamp: time::OffsetDateTime::now_utc(),
+            timestamp: Timestamp::now(),
             schema_uri: None,
             chain_id: None,
             links: None,
@@ -114,11 +113,11 @@ impl Context for Context_0_5 {
     }
 
     /// see <https://github.com/cdevents/spec/blob/main/spec.md#timestamp>
-    fn timestamp(&self) -> &time::OffsetDateTime {
+    fn timestamp(&self) -> &Timestamp {
         &self.timestamp
     }
 
-    fn with_timestamp(mut self, v: time::OffsetDateTime) -> Self {
+    fn with_timestamp(mut self, v: Timestamp) -> Self {
         self.timestamp = v;
         self
     }
@@ -139,8 +138,7 @@ pub(crate) struct Context_0_4 {
     pub(crate) source: UriReference,
     #[serde(rename = "type")]
     pub(crate) ty: String,
-    #[serde(with = "crate::serde::datetime")]
-    pub(crate) timestamp: time::OffsetDateTime,
+    pub(crate) timestamp: Timestamp,
     #[serde(rename = "schemaUri", skip_serializing_if = "Option::is_none")]
     pub(crate) schema_uri: Option<Uri>,
     #[serde(rename = "chainId", skip_serializing_if = "Option::is_none")]
@@ -156,7 +154,7 @@ impl Context_0_4 {
             id: Id::default(),
             source: "/undef".try_into().expect("/undef is a valid uri-reference"),
             ty,
-            timestamp: time::OffsetDateTime::now_utc(),
+            timestamp: Timestamp::now(),
             schema_uri: None,
             chain_id: None,
             links: None,
@@ -190,11 +188,11 @@ impl Context for Context_0_4 {
     }
 
     /// see <https://github.com/cdevents/spec/blob/main/spec.md#timestamp>
-    fn timestamp(&self) -> &time::OffsetDateTime {
+    fn timestamp(&self) -> &Timestamp {
         &self.timestamp
     }
 
-    fn with_timestamp(mut self, v: time::OffsetDateTime) -> Self {
+    fn with_timestamp(mut self, v: Timestamp) -> Self {
         self.timestamp = v;
         self
     }
@@ -215,8 +213,7 @@ pub(crate) struct Context_0_3 {
     pub(crate) source: UriReference,
     #[serde(rename = "type")]
     pub(crate) ty: String,
-    #[serde(with = "crate::serde::datetime")]
-    pub(crate) timestamp: time::OffsetDateTime,
+    pub(crate) timestamp: Timestamp,
 }
 
 impl Context_0_3 {
@@ -226,7 +223,7 @@ impl Context_0_3 {
             id: Id::default(),
             source: "/undef".try_into().expect("/undef is a valid uri-reference"),
             ty,
-            timestamp: time::OffsetDateTime::now_utc(),
+            timestamp: Timestamp::now(),
         }
     }
 }
@@ -257,11 +254,11 @@ impl Context for Context_0_3 {
     }
 
     /// see <https://github.com/cdevents/spec/blob/main/spec.md#timestamp>
-    fn timestamp(&self) -> &time::OffsetDateTime {
+    fn timestamp(&self) -> &Timestamp {
         &self.timestamp
     }
 
-    fn with_timestamp(mut self, v: time::OffsetDateTime) -> Self {
+    fn with_timestamp(mut self, v: Timestamp) -> Self {
         self.timestamp = v;
         self
     }

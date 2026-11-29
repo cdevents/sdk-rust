@@ -9,8 +9,8 @@ pub mod cloudevents;
 mod error;
 mod generated;
 mod id;
-pub(crate) mod serde;
 mod subject;
+mod timestamp;
 mod uri;
 mod uri_reference;
 
@@ -20,5 +20,6 @@ pub(crate) use context::*;
 pub use error::*;
 pub use generated::*;
 pub use subject::*;
+pub use timestamp::*;
 pub use uri::*;
 pub use uri_reference::*;

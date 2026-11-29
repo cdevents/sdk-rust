@@ -1,5 +1,4 @@
 use cloudevents::{Data, Event};
-use time::format_description::well_known::Rfc3339;
 
 use crate::CDEvent;
 
@@ -17,7 +16,7 @@ impl BuilderExt for cloudevents::EventBuilderV10 {
                 .ty(cdevent.ty())
                 .source(cdevent.source().as_str())
                 .subject(cdevent.subject().id())
-                .time(cdevent.timestamp().format(&Rfc3339).map_err(|e| Self::Error::Other{source: Box::new(e)})?)
+                .time(cdevent.timestamp().to_string())
                 .data("application/json", serde_json::to_value(cdevent).map_err(Self::Error::from)?)
         )
     }
