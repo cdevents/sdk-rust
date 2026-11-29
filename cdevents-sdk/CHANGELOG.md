@@ -6,6 +6,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0](https://github.com/cdevents/sdk-rust/compare/cdevents-sdk-v0.4.2...cdevents-sdk-v0.5.0) - 2026-11-29
+
+### Added
+
+- *(sdk)* [**breaking**] add `Timestamp` type backed by jiff, with `jiff` and `time` features ([#120](https://github.com/cdevents/sdk-rust/pull/120))
+
 ## [0.4.2](https://github.com/cdevents/sdk-rust/compare/cdevents-sdk-v0.4.1...cdevents-sdk-v0.4.2) - 2026-11-01
 
 ### Other
