@@ -27,7 +27,7 @@ boon = "0.6"
 glob = "0.3"
 proptest = "1"
 regex = "1"
-rstest = "0.28"
+rstest = "0.29"
 
 [features]
 default = ["cloudevents", "jiff"]
